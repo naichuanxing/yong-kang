@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>丽州造物 · 永康特色文创定制平台</title>
+
+  <!-- 思源黑体 (Noto Sans SC) 与 大标题书法/衬线字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:ital,wght@0,700;1,700;1,900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- React & ReactDOM & Babel -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root {
+      --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-brand: 'Noto Serif SC', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: var(--font-sans);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #f3f7fc;
+      color: #1e293b;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #e8f1fb 0%, #f5f8fc 35%, #eef4fb 100%);
+    }
+
+    /* 灰蓝斜体艺术标题 */
+    .brand-hero-title {
+      font-family: var(--font-brand) !important;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #5b75a6;
+      text-shadow: 0 4px 18px rgba(91, 117, 166, 0.14);
+    }
+
+    /* 透明液体玻璃组件 */
+    .glass-surface {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(14px) saturate(165%) contrast(105%);
+      -webkit-backdrop-filter: blur(14px) saturate(165%) contrast(105%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 8px 32px rgba(31, 68, 132, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.25);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .glass-surface-interactive:hover {
+      background: rgba(255, 255, 255, 0.34);
+      border-color: rgba(255, 255, 255, 0.95);
+      transform: translateY(-2px);
+      box-shadow:
+        0 14px 36px rgba(37, 99, 235, 0.16),
+        inset 0 1px 2px rgba(255, 255, 255, 1);
+    }
+
+    /* CardNav 展开动画 */
+    .card-nav-panel {
+      transform-origin: top center;
+      animation: cardPanelReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardPanelReveal {
+      0% { opacity: 0; transform: translateY(-10px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-nav-subcard {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .card-nav-subcard:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.52);
+      box-shadow: 0 16px 32px rgba(30, 64, 175, 0.14);
+    }
+
+    /* AccordionGallery 样式 */
+    .accordion-gallery {
+      display: flex;
+      width: 100%;
+      height: 500px;
+      gap: 14px;
+    }
+
+    .accordion-item {
+      position: relative;
+      height: 100%;
+      border-radius: 26px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: flex 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .accordion-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* GradualBlur 全局底部渐进模糊 */
+    .gradual-blur-layer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 104px;
+      pointer-events: none;
+      z-index: 40;
+      background: linear-gradient(to top, rgba(235, 244, 255, 0.85) 0%, rgba(235, 244, 255, 0) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* 首屏背景呼吸动效 */
+    @keyframes heroBgBreathe {
+      0%, 100% { transform: scale(1.02) translate3d(0, 0, 0); }
+      50% { transform: scale(1.06) translate3d(-0.6%, -0.5%, 0); }
+    }
+
+    .hero-bg-breathe {
+      animation: heroBgBreathe 16s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.02); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* ScrollStack 滚动层叠卡片组件样式 */
+    .scroll-stack-scroller {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      padding: 12px 6px 140px;
+    }
+
+    .scroll-stack-scroller::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .scroll-stack-scroller::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+    }
+
+    .scroll-stack-scroller::-webkit-scrollbar-thumb {
+      background: rgba(91, 117, 166, 0.35);
+      border-radius: 999px;
+    }
+
+    .scroll-stack-inner {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .scroll-stack-card {
+      position: sticky;
+      top: 18px;
+      transform-origin: top center;
+      will-change: transform, opacity, filter;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease, box-shadow 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useMemo } = React;
